@@ -3,8 +3,6 @@
 
 using namespace std;
 
-/* I.S. : Sembarang
-   F.S. : List anggota terinisialisasi kosong (first == nullptr) */
 void createListAnggota(ListAnggota &L) {
     L.first = nullptr;
 }
@@ -13,8 +11,6 @@ bool isEmptyAnggota(ListAnggota L) {
     return (L.first == nullptr);
 }
 
-/* I.S. : Data anggota terdefinisi
-   F.S. : Mengembalikan alamat elemen anggota baru dengan list pinjaman kosong */
 adrAnggota alokasiAnggota(DataAnggota x) {
     adrAnggota P = new ElmAnggota;
     P->info = x;
@@ -23,8 +19,6 @@ adrAnggota alokasiAnggota(DataAnggota x) {
     return P;
 }
 
-/* I.S. : Data pinjaman terdefinisi
-   F.S. : Mengembalikan alamat elemen pinjaman baru */
 adrPinjaman alokasiPinjaman(DataPinjaman x) {
     adrPinjaman C = new ElmPinjaman;
     C->info = x;
@@ -32,8 +26,6 @@ adrPinjaman alokasiPinjaman(DataPinjaman x) {
     return C;
 }
 
-/* I.S. : L terdefinisi, P teralokasi
-   F.S. : P ditambahkan pada posisi paling akhir list anggota */
 void insertLastAnggota(ListAnggota &L, adrAnggota P) {
     if (P != nullptr) {
         if (L.first == nullptr) {
@@ -49,8 +41,6 @@ void insertLastAnggota(ListAnggota &L, adrAnggota P) {
     }
 }
 
-/* I.S. : P terdefinisi, C teralokasi
-   F.S. : C ditambahkan pada posisi paling awal list pinjaman milik P */
 void insertFirstPinjaman(adrAnggota P, adrPinjaman C) {
     if (P != nullptr && C != nullptr) {
         C->next = P->firstPinjaman;
@@ -58,8 +48,6 @@ void insertFirstPinjaman(adrAnggota P, adrPinjaman C) {
     }
 }
 
-/* I.S. : L dan noAnggota terdefinisi
-   F.S. : Mengembalikan pointer anggota jika ditemukan, atau nullptr jika tidak ada */
 adrAnggota cariAnggota(ListAnggota L, string noAnggota) {
     adrAnggota curr = L.first;
     adrAnggota hasil = nullptr;
@@ -76,8 +64,6 @@ adrAnggota cariAnggota(ListAnggota L, string noAnggota) {
     return hasil;
 }
 
-/* I.S. : P dan kodePinjaman terdefinisi
-   F.S. : Mengembalikan pointer pinjaman milik P jika ditemukan, atau nullptr jika tidak ada */
 adrPinjaman cariPinjamanAnggota(adrAnggota P, string kodePinjaman) {
     adrPinjaman hasil = nullptr;
     if (P != nullptr) {
@@ -96,8 +82,6 @@ adrPinjaman cariPinjamanAnggota(adrAnggota P, string kodePinjaman) {
     return hasil;
 }
 
-/* I.S. : P dan kodePinjaman terdefinisi
-   F.S. : Elemen pinjaman dilepas dari list P dan dikembalikan lewat parameter terhapus */
 void hapusPinjamanDariAnggota(adrAnggota P, string kodePinjaman, adrPinjaman &terhapus) {
     terhapus = nullptr;
     if (P != nullptr && P->firstPinjaman != nullptr) {
@@ -126,8 +110,6 @@ void hapusPinjamanDariAnggota(adrAnggota P, string kodePinjaman, adrPinjaman &te
     }
 }
 
-/* I.S. : L dan noAnggota terdefinisi
-   F.S. : Elemen anggota beserta seluruh list pinjamannya dilepas dari L */
 void hapusAnggota(ListAnggota &L, string noAnggota, adrAnggota &terhapus) {
     terhapus = nullptr;
     if (L.first != nullptr) {
@@ -165,8 +147,6 @@ void hapusAnggota(ListAnggota &L, string noAnggota, adrAnggota &terhapus) {
     }
 }
 
-/* I.S. : L terdefinisi
-   F.S. : Seluruh data anggota beserta daftar pinjamannya tampil ke layar */
 void tampilkanSemuaAnggotaPinjaman(ListAnggota L) {
     if (L.first == nullptr) {
         cout << "Belum ada data anggota koperasi.\n";
@@ -199,8 +179,6 @@ void tampilkanSemuaAnggotaPinjaman(ListAnggota L) {
     }
 }
 
-/* I.S. : P terdefinisi
-   F.S. : Mengembalikan total jumlah elemen pinjaman milik P */
 int hitungJumlahPinjamanAnggota(adrAnggota P) {
     int total = 0;
     if (P != nullptr) {
@@ -213,8 +191,6 @@ int hitungJumlahPinjamanAnggota(adrAnggota P) {
     return total;
 }
 
-/* I.S. : P terdefinisi
-   F.S. : Mengembalikan jumlah pinjaman dengan status "AKTIF" milik P */
 int hitungPinjamanAktifAnggota(adrAnggota P) {
     int aktif = 0;
     if (P != nullptr) {

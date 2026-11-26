@@ -3,8 +3,6 @@
 
 using namespace std;
 
-/* I.S. : L, T, noAnggota, dan baru terdefinisi
-   F.S. : Jika anggota ada & pinjaman aktif < 2, pinjaman masuk ke list anggota dan BST */
 bool ajukanPinjaman(ListAnggota &L, TreeJadwal &T, string noAnggota, DataPinjaman baru) {
     bool sukses = false;
     adrAnggota P = cariAnggota(L, noAnggota);
@@ -26,8 +24,6 @@ bool ajukanPinjaman(ListAnggota &L, TreeJadwal &T, string noAnggota, DataPinjama
     return sukses;
 }
 
-/* I.S. : L, T, noAnggota, kodePinjaman, dan bayar terdefinisi
-   F.S. : Sisa pinjaman berkurang sebesar bayar; jika <= 0 maka sisa = 0 dan status = "LUNAS" */
 bool catatAngsuran(ListAnggota &L, TreeJadwal &T, string noAnggota, string kodePinjaman, int bayar) {
     bool berhasil = false;
     adrAnggota P = cariAnggota(L, noAnggota);
@@ -40,15 +36,13 @@ bool catatAngsuran(ListAnggota &L, TreeJadwal &T, string noAnggota, string kodeP
                 C->info.sisaPinjaman = 0;
                 C->info.status = "LUNAS";
             }
-            (void)T; // Referensi pinjaman pada BST otomatis membaca sisa & status terbaru
+            (void)T;
             berhasil = true;
         }
     }
     return berhasil;
 }
 
-/* I.S. : root dan batasTanggal (YYYYMMDD) terdefinisi, adaData berisi status awal
-   F.S. : Menampilkan seluruh node BST dengan keyJatuhTempo < batasTanggal */
 void tampilJatuhTempoSebelum(adrBST root, int batasTanggal, bool &adaData) {
     if (root != nullptr) {
         tampilJatuhTempoSebelum(root->left, batasTanggal, adaData);
@@ -64,7 +58,6 @@ void tampilJatuhTempoSebelum(adrBST root, int batasTanggal, bool &adaData) {
         }
 
         if (root->keyJatuhTempo >= batasTanggal) {
-            // Subpohon kanan tetap diperiksa jika ada duplikat key yang < batasTanggal
             tampilJatuhTempoSebelum(root->right, batasTanggal, adaData);
         } else {
             tampilJatuhTempoSebelum(root->right, batasTanggal, adaData);
@@ -72,13 +65,10 @@ void tampilJatuhTempoSebelum(adrBST root, int batasTanggal, bool &adaData) {
     }
 }
 
-/* I.S. : L terdefinisi
-   F.S. : Menampilkan anggota dengan total sisa pinjaman terbesar & unit kerja dengan peminjam terbanyak */
 void tampilStatistikKoperasi(ListAnggota L) {
     if (L.first == nullptr) {
         cout << "Data anggota masih kosong.\n";
     } else {
-        // 1. Cari anggota dengan total sisa pinjaman terbesar
         adrAnggota topAnggota = nullptr;
         int maxSisa = -1;
 

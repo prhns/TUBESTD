@@ -3,8 +3,6 @@
 
 using namespace std;
 
-/* I.S. : Sembarang
-   F.S. : Tree jadwal jatuh tempo terinisialisasi kosong (root == nullptr) */
 void createTree(TreeJadwal &T) {
     T.root = nullptr;
 }
@@ -13,8 +11,6 @@ bool isEmptyTree(TreeJadwal T) {
     return (T.root == nullptr);
 }
 
-/* I.S. : key, p, dan a terdefinisi
-   F.S. : Mengembalikan node BST baru dengan anak kiri dan kanan nullptr */
 adrBST alokasiNodeBST(int key, adrPinjaman p, adrAnggota a) {
     adrBST N = new NodeBST;
     N->keyJatuhTempo = key;
@@ -25,8 +21,6 @@ adrBST alokasiNodeBST(int key, adrPinjaman p, adrAnggota a) {
     return N;
 }
 
-/* I.S. : T terdefinisi, newNode teralokasi
-   F.S. : newNode masuk ke BST (key < root ke kiri, key >= root ke kanan) */
 void insertBST(TreeJadwal &T, adrBST newNode) {
     if (newNode != nullptr) {
         newNode->left = nullptr;
@@ -59,8 +53,6 @@ void insertBST(TreeJadwal &T, adrBST newNode) {
     }
 }
 
-/* I.S. : root dan key terdefinisi
-   F.S. : Mengembalikan pointer node pertama yang cocok dengan key, atau nullptr */
 adrBST searchBST(adrBST root, int key) {
     adrBST curr = root;
     adrBST hasil = nullptr;
@@ -79,8 +71,6 @@ adrBST searchBST(adrBST root, int key) {
     return hasil;
 }
 
-/* I.S. : root terdefinisi
-   F.S. : Mengembalikan node dengan nilai key terkecil pada subpohon root */
 adrBST findMinBST(adrBST root) {
     adrBST curr = root;
     if (curr != nullptr) {
@@ -91,8 +81,6 @@ adrBST findMinBST(adrBST root) {
     return curr;
 }
 
-/* I.S. : root terdefinisi
-   F.S. : Mengembalikan node dengan nilai key terbesar pada subpohon root */
 adrBST findMaxBST(adrBST root) {
     adrBST curr = root;
     if (curr != nullptr) {
@@ -103,8 +91,6 @@ adrBST findMaxBST(adrBST root) {
     return curr;
 }
 
-/* I.S. : root dan key terdefinisi
-   F.S. : Node dengan key tersebut dihapus (menangani daun, 1 anak, dan 2 anak) */
 void deleteNodeBST(adrBST &root, int key) {
     if (root != nullptr) {
         if (key < root->keyJatuhTempo) {
@@ -134,8 +120,6 @@ void deleteNodeBST(adrBST &root, int key) {
     }
 }
 
-/* I.S. : root dan target terdefinisi
-   F.S. : Menghapus node BST yang menunjuk ke pinjaman target jika ada */
 void deleteByPinjamanRef(adrBST &root, adrPinjaman target) {
     if (root != nullptr && target != nullptr) {
         deleteByPinjamanRef(root->left, target);
@@ -147,8 +131,6 @@ void deleteByPinjamanRef(adrBST &root, adrPinjaman target) {
     }
 }
 
-/* I.S. : root terdefinisi
-   F.S. : Menampilkan traversal In-Order (urut tanggal jatuh tempo menaik) */
 void inorderBST(adrBST root) {
     if (root != nullptr) {
         inorderBST(root->left);
@@ -161,8 +143,6 @@ void inorderBST(adrBST root) {
     }
 }
 
-/* I.S. : root terdefinisi
-   F.S. : Menampilkan traversal Pre-Order */
 void preorderBST(adrBST root) {
     if (root != nullptr) {
         cout << "  [" << root->keyJatuhTempo << "] " << root->refPinjaman->info.kodePinjaman << "\n";
@@ -171,8 +151,6 @@ void preorderBST(adrBST root) {
     }
 }
 
-/* I.S. : root terdefinisi
-   F.S. : Menampilkan traversal Post-Order */
 void postorderBST(adrBST root) {
     if (root != nullptr) {
         postorderBST(root->left);
@@ -181,8 +159,6 @@ void postorderBST(adrBST root) {
     }
 }
 
-/* I.S. : root terdefinisi
-   F.S. : Mengembalikan tinggi pohon (pohon kosong = -1, satu node = 0) */
 int tinggiBST(adrBST root) {
     int hasil = -1;
     if (root != nullptr) {
@@ -197,8 +173,6 @@ int tinggiBST(adrBST root) {
     return hasil;
 }
 
-/* I.S. : root terdefinisi
-   F.S. : Mengembalikan jumlah seluruh node pada BST */
 int jumlahNodeBST(adrBST root) {
     int total = 0;
     if (root != nullptr) {
