@@ -1,3 +1,4 @@
+
 #ifndef KOPERASI_H_INCLUDED
 #define KOPERASI_H_INCLUDED
 

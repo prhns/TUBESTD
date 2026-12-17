@@ -126,7 +126,24 @@ void deleteByPinjamanRef(adrBST &root, adrPinjaman target) {
         deleteByPinjamanRef(root->right, target);
 
         if (root->refPinjaman == target) {
-            deleteNodeBST(root, root->keyJatuhTempo);
+            if (root->left == nullptr && root->right == nullptr) {
+                delete root;
+                root = nullptr;
+            } else if (root->left == nullptr) {
+                adrBST temp = root;
+                root = root->right;
+                delete temp;
+            } else if (root->right == nullptr) {
+                adrBST temp = root;
+                root = root->left;
+                delete temp;
+            } else {
+                adrBST succ = findMinBST(root->right);
+                root->keyJatuhTempo = succ->keyJatuhTempo;
+                root->refPinjaman = succ->refPinjaman;
+                root->refAnggota = succ->refAnggota;
+                deleteByPinjamanRef(root->right, succ->refPinjaman);
+            }
         }
     }
 }

@@ -3,11 +3,23 @@
 
 using namespace std;
 
+bool cekKodePinjamanGlobal(ListAnggota L, string kodePinjaman) {
+    bool ada = false;
+    adrAnggota curr = L.first;
+    while (curr != nullptr && !ada) {
+        if (cariPinjamanAnggota(curr, kodePinjaman) != nullptr) {
+            ada = true;
+        }
+        curr = curr->next;
+    }
+    return ada;
+}
+
 bool ajukanPinjaman(ListAnggota &L, TreeJadwal &T, string noAnggota, DataPinjaman baru) {
     bool sukses = false;
     adrAnggota P = cariAnggota(L, noAnggota);
 
-    if (P != nullptr) {
+    if (P != nullptr && !cekKodePinjamanGlobal(L, baru.kodePinjaman)) {
         int aktif = hitungPinjamanAktifAnggota(P);
         if (aktif < 2 && baru.pokokPinjaman > 0 && baru.tenorBulan > 0) {
             baru.sisaPinjaman = baru.pokokPinjaman;
@@ -23,7 +35,6 @@ bool ajukanPinjaman(ListAnggota &L, TreeJadwal &T, string noAnggota, DataPinjama
     }
     return sukses;
 }
-
 bool catatAngsuran(ListAnggota &L, TreeJadwal &T, string noAnggota, string kodePinjaman, int bayar) {
     bool berhasil = false;
     adrAnggota P = cariAnggota(L, noAnggota);
@@ -35,8 +46,8 @@ bool catatAngsuran(ListAnggota &L, TreeJadwal &T, string noAnggota, string kodeP
             if (C->info.sisaPinjaman <= 0) {
                 C->info.sisaPinjaman = 0;
                 C->info.status = "LUNAS";
+                deleteByPinjamanRef(T.root, C);
             }
-            (void)T;
             berhasil = true;
         }
     }
@@ -48,18 +59,15 @@ void tampilJatuhTempoSebelum(adrBST root, int batasTanggal, bool &adaData) {
         tampilJatuhTempoSebelum(root->left, batasTanggal, adaData);
 
         if (root->keyJatuhTempo < batasTanggal) {
-            cout << "  - Jatuh Tempo: " << root->keyJatuhTempo
-                 << " | Kode Pinjaman: " << root->refPinjaman->info.kodePinjaman
-                 << " | Anggota: " << root->refAnggota->info.nama
-                 << " (" << root->refAnggota->info.noAnggota << ")"
-                 << " | Sisa: Rp" << root->refPinjaman->info.sisaPinjaman
-                 << " | Status: " << root->refPinjaman->info.status << "\n";
-            adaData = true;
-        }
-
-        if (root->keyJatuhTempo >= batasTanggal) {
-            tampilJatuhTempoSebelum(root->right, batasTanggal, adaData);
-        } else {
+            if (root->refPinjaman->info.status == "AKTIF") {
+                cout << "  - Jatuh Tempo: " << root->keyJatuhTempo
+                     << " | Kode Pinjaman: " << root->refPinjaman->info.kodePinjaman
+                     << " | Anggota: " << root->refAnggota->info.nama
+                     << " (" << root->refAnggota->info.noAnggota << ")"
+                     << " | Sisa: Rp" << root->refPinjaman->info.sisaPinjaman
+                     << " | Status: " << root->refPinjaman->info.status << "\n";
+                adaData = true;
+            }
             tampilJatuhTempoSebelum(root->right, batasTanggal, adaData);
         }
     }

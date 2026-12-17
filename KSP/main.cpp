@@ -61,7 +61,7 @@ int main() {
                 cout << "Jatuh Tempo (YYYYMMDD): ";
                 cin >> p.jatuhTempo;
 
-                if (ajukanPinjaman(L, T, noAng, p)) {
+               if (ajukanPinjaman(L, T, noAng, p)) {
                     cout << "Pinjaman berhasil diajukan dan masuk jadwal BST.\n";
                 } else {
                     cout << "Gagal mengajukan: anggota tidak ditemukan atau sudah punya 2 pinjaman aktif.\n";
